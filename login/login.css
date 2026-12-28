@@ -65,8 +65,8 @@ body {
 .login-header h1 {
   color: var(--ink);
   font-family: "DM Serif Display", Georgia, serif;
-  font-size: 28.125px;
-  line-height: 33.75px;
+  font-size: 30px;
+  line-height: 1.2;
   font-weight: 500;
   letter-spacing: 0;
   margin-bottom: 10px;
