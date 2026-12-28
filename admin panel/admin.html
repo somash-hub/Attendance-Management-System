@@ -7,8 +7,11 @@
     <meta name="description" content="AttendIQ administrator portal" />
     <title>AttendIQ | Admin Portal</title>
     <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="../shared/frontend-tokens.css" />
     <!-- Supabase browser SDK; safe to expose because RLS protects the tables. -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="../shared/icon-init.js" defer></script>
     <!-- Load the public client before the explicit demo store. -->
     <script src="../shared/supabase.js" defer></script>
     <script src="../shared/store.js" defer></script>
@@ -34,7 +37,7 @@
             aria-label="Open navigation"
             aria-expanded="false"
           >
-            ☰
+            <i data-lucide="menu"></i>
           </button>
           <a class="brand" href="../landing page/landing.html"
             ><span class="brand-mark">A</span><span>AttendIQ</span></a
@@ -42,7 +45,7 @@
         </div>
         <div class="topbar-right">
           <button class="icon-button" id="adminNotifications" type="button" aria-label="Notifications">
-            ♢<span class="notification-dot" id="adminNotificationCount" hidden></span>
+            <i data-lucide="bell"></i><span class="notification-dot" id="adminNotificationCount" hidden></span>
           </button>
           <span class="admin-badge">◇ Admin</span>
           <div class="profile">
@@ -63,34 +66,34 @@
             <div class="nav-group">
               <div class="nav-group-label">Overview</div>
               <button class="nav-item active" data-tab="dashboard">
-                <span>⌂</span> Dashboard
+                <i data-lucide="layout-dashboard"></i> Dashboard
               </button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">People</div>
               <button class="nav-item" data-tab="students">
-                <span>♙</span> Students
+                <i data-lucide="users"></i> Students
               </button>
               <button class="nav-item" data-tab="faculty">
-                <span>♧</span> Faculty
+                <i data-lucide="graduation-cap"></i> Faculty
               </button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">Academics</div>
               <button class="nav-item" data-tab="courses">
-                <span>▣</span> Courses
+                <i data-lucide="book-open"></i> Courses
               </button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">Requests</div>
               <button class="nav-item" data-tab="leaves">
-                <span>▤</span> Leave Requests <b class="nav-count">2</b>
+                <i data-lucide="calendar-check"></i> Leave Requests <b class="nav-count">2</b>
               </button>
             </div>
             <div class="nav-group">
               <div class="nav-group-label">System</div>
               <button class="nav-item" data-tab="settings">
-                <span>⚙</span> Settings
+                <i data-lucide="settings"></i> Settings
               </button>
             </div>
           </nav>
@@ -98,7 +101,7 @@
             <div class="status-indicator">
               <i></i><span>All systems operational</span>
             </div>
-            <a href="../login/login.html" id="signOut">↪ Sign out</a>
+            <a href="../login/login.html" id="signOut"><i data-lucide="log-out"></i> Sign out</a>
           </div>
         </aside>
 
@@ -117,7 +120,7 @@
               id="headerAction"
               type="button"
             >
-              ＋ Add student
+              <i data-lucide="plus"></i> Add student
             </button>
           </div>
           <div class="academic-context" aria-label="Academic context">
@@ -135,24 +138,20 @@
           <section class="tab-panel active" data-panel="dashboard">
             <div class="metric-grid">
               <article class="metric-card">
-                <span class="metric-icon blue">♙</span><strong id="totalStudents">0</strong
+                <span class="metric-icon blue"><i data-lucide="users"></i></span><strong id="totalStudents">0</strong
                 ><small>Total Students</small><em id="studentScopeCopy">Current student directory</em>
               </article>
               <article class="metric-card">
-                <span class="metric-icon purple">♧</span><strong id="facultyCount">0</strong
+                <span class="metric-icon purple"><i data-lucide="graduation-cap"></i></span><strong id="facultyCount">0</strong
                 ><small>Faculty Members</small><em id="facultyScopeCopy">Current directory</em>
               </article>
               <article class="metric-card">
-                <span class="metric-icon yellow">▣</span><strong id="activeSubjectCount">0</strong
-                ><small>Active Subjects</small><em id="subjectScopeCopy">Current catalog</em>
-              </article>
-              <article class="metric-card">
-                <span class="metric-icon green">↗</span><strong id="averageAttendance">0%</strong
+                <span class="metric-icon green"><i data-lucide="trending-up"></i></span><strong id="averageAttendance">0%</strong
                 ><small>Average Attendance</small
                 ><em class="positive" id="attendanceScopeCopy">Current marks</em>
               </article>
               <article class="metric-card">
-                <span class="metric-icon red">!</span
+                <span class="metric-icon red"><i data-lucide="triangle-alert"></i></span
                 ><strong id="atRiskCount">3</strong
                 ><small>At-Risk Students</small
                 ><em class="negative" id="atRiskCopy">Below 80% threshold</em>
@@ -166,7 +165,7 @@
                     <h2>Department Attendance</h2>
                     <p>Average attendance percentage by program</p>
                   </div>
-                  <button class="more-button" type="button" aria-label="More department attendance options">•••</button>
+                  <button class="more-button" type="button" aria-label="More department attendance options"><i data-lucide="ellipsis"></i></button>
                 </div>
                 <div class="bar-chart" id="programChart" aria-label="Program attendance chart">
                   <div class="chart-row">
@@ -196,16 +195,16 @@
                 </div>
                 <div class="quick-actions">
                   <button type="button" data-action="report">
-                    <span>⇩</span> Generate attendance report
+                    <i data-lucide="download"></i> Generate attendance report
                   </button>
                   <button type="button" data-action="notify">
-                    <span>♢</span> Send mass notification
+                    <i data-lucide="bell"></i> Send mass notification
                   </button>
                   <button type="button" data-action="student">
-                    <span>＋</span> Add new student
+                    <i data-lucide="user-plus"></i> Add new student
                   </button>
                   <button type="button" data-action="course">
-                    <span>▣</span> Add new course
+                    <i data-lucide="book-plus"></i> Add new course
                   </button>
                 </div>
               </article>
@@ -218,7 +217,7 @@
                   <p>Review the latest applications from students</p>
                 </div>
                 <button class="text-link" type="button" data-jump="leaves">
-                  View all →
+                  View all <i data-lucide="arrow-right"></i>
                 </button>
               </div>
               <div class="request-list" id="dashboardRequests"></div>
@@ -785,7 +784,7 @@
                 id="saveSettings"
                 type="button"
               >
-                ✓ Save settings
+                <i data-lucide="save"></i> Save settings
               </button>
             </div>
           </section>

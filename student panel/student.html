@@ -6,8 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AttendIQ | Student Portal</title>
     <link rel="stylesheet" href="student.css" />
+    <link rel="stylesheet" href="../shared/frontend-tokens.css" />
     <!-- Supabase browser SDK; safe to expose because RLS protects the tables. -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="../shared/icon-init.js" defer></script>
     <!-- Load the public client before the explicit demo store. -->
     <script src="../shared/supabase.js" defer></script>
     <script src="../shared/store.js" defer></script>
@@ -24,7 +27,7 @@
     <!-- Shared identity bar and notification controls. -->
     <header class="topbar">
       <div class="topbar-inner">
-        <button class="menu-button" id="menuButton" type="button">☰</button
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i data-lucide="menu"></i></button
         ><a class="brand" href="../landing page/landing.html"
           ><span class="brand-mark">A</span>AttendIQ</a
         >
@@ -36,7 +39,7 @@
               type="search"
               placeholder="Search records" /></label
           ><button class="notification" id="notification" type="button" aria-label="Notifications">
-            ♢<b id="notificationCount">0</b></button
+            <i data-lucide="bell"></i><b id="notificationCount">0</b></button
           ><span class="avatar" id="userAvatar">AK</span
           ><span class="user-copy"
             ><strong id="userName">Aryan Kumar</strong
@@ -51,17 +54,17 @@
         <p class="label">STUDENT PORTAL</p>
         <nav>
           <button class="nav-item active" data-tab="dashboard">
-            ↗ <span>Dashboard</span></button
+            <i data-lucide="layout-dashboard"></i> <span>Dashboard</span></button
           ><button class="nav-item" data-tab="records">
-            ▣ <span>Attendance Log</span></button
+            <i data-lucide="clipboard-list"></i> <span>Attendance Log</span></button
           ><button class="nav-item" data-tab="schedule">
-            ◷ <span>Class Schedule</span></button
+            <i data-lucide="calendar-days"></i> <span>Class Schedule</span></button
           ><button class="nav-item" data-tab="leave">
-            ▤ <span>Leave Request</span>
+            <i data-lucide="calendar-check"></i> <span>Leave Request</span>
           </button>
         </nav>
         <div class="sidebar-bottom">
-          <a href="../login/login.html" id="signOut">↪ Sign out</a>
+          <a href="../login/login.html" id="signOut"><i data-lucide="log-out"></i> Sign out</a>
         </div>
       </aside>
       <main class="main">
@@ -79,7 +82,7 @@
         <!-- Attendance overview with metrics and subject breakdown. -->
         <section class="panel active" data-panel="dashboard">
           <div class="warning" id="warning">
-            <strong>! Attendance Warning</strong
+            <strong><i data-lucide="triangle-alert"></i> Attendance Warning</strong
             ><span id="warningText"
               >Your attendance in Principles of Management is below the 80%
               threshold.</span
@@ -87,20 +90,20 @@
           </div>
           <div class="metrics">
             <article>
-              <i class="green">↗</i><strong id="overallPercent">84%</strong
+              <i class="green"><i data-lucide="trending-up"></i></i><strong id="overallPercent">84%</strong
               ><small>Overall Attendance</small
               ><em id="overallClasses">171 / 200 classes</em>
             </article>
             <article>
-              <i class="blue">✓</i><strong id="presentCount">171</strong
+              <i class="blue"><i data-lucide="circle-check"></i></i><strong id="presentCount">171</strong
               ><small>Attended</small><em>includes late arrivals</em>
             </article>
             <article>
-              <i class="red">×</i><strong id="absentCount">29</strong
+              <i class="red"><i data-lucide="circle-x"></i></i><strong id="absentCount">29</strong
               ><small>Absent</small><em>classes missed</em>
             </article>
             <article>
-              <i class="purple">▣</i><strong id="subjectCount">5</strong
+              <i class="purple"><i data-lucide="book-open"></i></i><strong id="subjectCount">5</strong
               ><small>Subjects</small><em>this semester</em>
             </article>
           </div>
@@ -214,7 +217,7 @@
                 <p>Every class session recorded for your account</p>
               </div>
               <button class="button outline" type="button" id="export">
-                ⇩ Export
+                <i data-lucide="download"></i> Export
               </button>
             </div>
             <div class="filters">

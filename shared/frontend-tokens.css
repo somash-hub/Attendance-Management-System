@@ -1,0 +1,201 @@
+/*
+ * Shared visual foundation for every AttendIQ portal.
+ * Portal-specific styles should consume these tokens rather than inventing
+ * one-off colors, type sizes, icon sizes, or spacing.
+ */
+:root {
+  --ink: #202433;
+  --muted: #737887;
+  --indigo: #3d38f5;
+  --indigo-dark: #2f2ac9;
+  --surface: #ffffff;
+  --page: #f6f7f9;
+  --line: #e5e7eb;
+  --green: #159a72;
+  --red: #dc4c4c;
+  --yellow: #d97706;
+  --pending-bg: #fff7dc;
+  --pending-text: #9a6700;
+  --success-bg: #dcf8ea;
+  --success-text: #087a55;
+  --danger-bg: #fdeaea;
+  --danger-text: #b42318;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --icon-xs: 14px;
+  --icon-sm: 19px;
+  --icon-md: 22px;
+  --icon-lg: 32px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 34px;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.topbar,
+.site-header {
+  background: var(--surface);
+}
+
+.metric-card,
+.card,
+.metrics article,
+.warning,
+.schedule-card,
+.hero-preview {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.metric-card,
+.metrics article {
+  background: var(--surface);
+}
+
+.button,
+.login-button {
+  border-radius: var(--radius-sm);
+  min-height: 40px;
+}
+
+.button-primary,
+.login-button {
+  background: var(--indigo);
+  border: 1px solid var(--indigo);
+}
+
+.button-primary:hover,
+.login-button:hover {
+  background: var(--indigo-dark);
+  border-color: var(--indigo-dark);
+}
+
+.nav-item,
+.side-nav .nav-item {
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  background: #efefff;
+  color: var(--indigo);
+  box-shadow: inset 3px 0 0 var(--indigo);
+}
+
+.status,
+.status-badge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  min-height: 22px;
+  padding: 5px 8px;
+}
+
+.status-active,
+.status-approved {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-warned,
+.status-pending,
+.status-pending {
+  background: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.status-rejected {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+[data-lucide] {
+  height: var(--icon-sm);
+  width: var(--icon-sm);
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.brand-mark [data-lucide],
+.metric-icon [data-lucide],
+.metrics i [data-lucide],
+.quick-actions [data-lucide] {
+  height: var(--icon-md);
+  width: var(--icon-md);
+}
+
+.notification [data-lucide],
+.icon-button [data-lucide] {
+  height: var(--icon-md);
+  width: var(--icon-md);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --text-xl: 26px;
+  }
+
+  .main-content,
+  .main {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}

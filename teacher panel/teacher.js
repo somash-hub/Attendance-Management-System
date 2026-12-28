@@ -297,7 +297,9 @@ function updateSessionUi() {
   openButton.hidden = Boolean(currentSession);
   closeButton.hidden = !open;
   saveButton.disabled = Boolean(window.AttendIQDb && !editable);
-  saveButton.textContent = existingAttendanceCount ? "✓ Update attendance" : "✓ Save attendance";
+  saveButton.innerHTML = existingAttendanceCount
+    ? '<i data-lucide="save"></i> Update attendance'
+    : '<i data-lucide="save"></i> Save attendance';
 }
 
 function resetSessionState() {
@@ -467,7 +469,7 @@ function renderLeaves() {
       ? `<div class="leave-actions"><button class="approve" data-leave="${h(leave.id)}" data-state="approved">Approve</button><button class="reject" data-leave="${h(leave.id)}" data-state="rejected">Reject</button></div>`
       : "";
     const document = leave.doc
-      ? `<small class="document">✓ Supporting document attached</small><button type="button" data-review-document="${h(leave.docPath)}">Open document</button>`
+      ? `<small class="document"><i data-lucide="paperclip"></i> Supporting document attached</small><button type="button" data-review-document="${h(leave.docPath)}">Open document</button>`
       : "";
     const reviewComment = leave.reviewComment ? `<small>Reviewer: ${h(leave.reviewComment)}</small>` : "";
     const teacherReviewComment = leave.teacherReviewComment ? `<small>Teacher note: ${h(leave.teacherReviewComment)}</small>` : "";

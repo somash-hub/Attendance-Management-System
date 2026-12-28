@@ -10,6 +10,18 @@
     />
     <title>AttendIQ | Attendance, finally effortless</title>
     <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="../shared/frontend-tokens.css" />
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="../shared/icon-init.js" defer></script>
+    <!-- Load the shared public client before the stores and page scripts. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../shared/supabase.js" defer></script>
+    <script src="../shared/store.js" defer></script>
+    <script src="../shared/supabase-store.js" defer></script>
+    <script src="../shared/notification-center.js" defer></script>
+    <script src="../shared/attendance.js" defer></script>
+    <script src="../shared/safe-dom.js" defer></script>
+    <script src="../shared/csv.js" defer></script>
     <script src="landing.js" defer></script>
   </head>
   <body>
@@ -132,12 +144,12 @@
                 </div>
               </div>
               <div class="preview-alert">
-                <span aria-hidden="true">!</span> CSC421 attendance at 73% -
+                <i data-lucide="triangle-alert" aria-hidden="true"></i> CSC421 attendance at 73% -
                 below threshold
               </div>
             </div>
             <div class="floating-card">
-              <span class="check-icon" aria-hidden="true">✓</span>
+              <i class="check-icon" data-lucide="circle-check" aria-hidden="true"></i>
               <span
                 ><strong>Leave approved</strong
                 ><small>Jul 10-11 · Medical</small></span
@@ -160,7 +172,7 @@
           </div>
           <div class="feature-grid">
             <article class="feature-card">
-              <div class="feature-icon icon-blue">✓</div>
+              <div class="feature-icon icon-blue"><i data-lucide="clipboard-check"></i></div>
               <h3>One-click Attendance</h3>
               <p>
                 Teachers mark present, absent, or late for every student in
@@ -168,7 +180,7 @@
               </p>
             </article>
             <article class="feature-card">
-              <div class="feature-icon icon-green">↗</div>
+              <div class="feature-icon icon-green"><i data-lucide="chart-no-axes-combined"></i></div>
               <h3>Live Analytics</h3>
               <p>
                 Students see their attendance percentage per subject in real
@@ -176,7 +188,7 @@
               </p>
             </article>
             <article class="feature-card">
-              <div class="feature-icon icon-yellow">▤</div>
+              <div class="feature-icon icon-yellow"><i data-lucide="calendar-check"></i></div>
               <h3>Leave Management</h3>
               <p>
                 Students apply for leave with a reason and document. Teachers
@@ -184,7 +196,7 @@
               </p>
             </article>
             <article class="feature-card">
-              <div class="feature-icon icon-purple">◇</div>
+              <div class="feature-icon icon-purple"><i data-lucide="users-round"></i></div>
               <h3>Role-based Access</h3>
               <p>
                 Separate dashboards for students, teachers, and administrators -
@@ -192,7 +204,7 @@
               </p>
             </article>
             <article class="feature-card">
-              <div class="feature-icon icon-pink">●</div>
+              <div class="feature-icon icon-pink"><i data-lucide="bell-ring"></i></div>
               <h3>Smart Notifications</h3>
               <p>
                 Automated alerts for low attendance, approved leaves, and
@@ -200,7 +212,7 @@
               </p>
             </article>
             <article class="feature-card">
-              <div class="feature-icon icon-sky">▣</div>
+              <div class="feature-icon icon-sky"><i data-lucide="shield-check"></i></div>
               <h3>Secure &amp; Compliant</h3>
               <p>
                 Role-gated data access ensures students only see their own

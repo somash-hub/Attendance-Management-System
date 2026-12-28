@@ -208,7 +208,7 @@ function renderSchedule() {
   $("#scheduleGrid").innerHTML = groups
     .map(
       ([day, slots]) =>
-        `<article class="card day-card"><h2>${h(day)}</h2><p>${h(slots.length)} classes</p>${slots.map((s) => `<div class="class-slot"><span>◷</span><div><strong>${h(s[2])}</strong><small>${h(s[0])} · ${h(s[1])} · ${h(s[3])}</small></div></div>`).join("")}</article>`,
+        `<article class="card day-card"><h2>${h(day)}</h2><p>${h(slots.length)} classes</p>${slots.map((s) => `<div class="class-slot"><i data-lucide="clock-3"></i><div><strong>${h(s[2])}</strong><small>${h(s[0])} · ${h(s[1])} · ${h(s[3])}</small></div></div>`).join("")}</article>`,
     )
     .join("");
 }
@@ -465,7 +465,7 @@ $("#leaveForm").addEventListener("submit", async (e) => {
   await loadLeaves();
 
   $("#leaveCard").innerHTML =
-    `<div class="success-state"><span>✓</span><h2>Request Submitted</h2><p>Your leave application has been forwarded to your class advisor for approval.</p><button class="button primary" id="another">Submit another request</button></div>`;
+    `<div class="success-state"><i data-lucide="circle-check"></i><h2>Request Submitted</h2><p>Your leave application has been forwarded to your class advisor for approval.</p><button class="button primary" id="another">Submit another request</button></div>`;
   $("#another").addEventListener("click", () => location.reload());
 });
 document.addEventListener("click", async (event) => {

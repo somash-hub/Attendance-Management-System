@@ -6,8 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AttendIQ | Teacher Portal</title>
     <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="../shared/frontend-tokens.css" />
     <!-- Supabase browser SDK; safe to expose because RLS protects the tables. -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="../shared/icon-init.js" defer></script>
     <!-- Load the public client before the explicit demo store. -->
     <script src="../shared/supabase.js" defer></script>
     <script src="../shared/store.js" defer></script>
@@ -24,13 +27,13 @@
   <body>
     <!-- Shared teacher identity bar. -->
     <header class="topbar">
-      <button class="menu-button" id="menuButton">☰</button
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i data-lucide="menu"></i></button
       ><a class="brand" href="../landing page/landing.html"
         ><span class="brand-mark">A</span>AttendIQ</a
       >
       <div class="top-actions">
         <span class="date">Wednesday, Ashadh 25, 2082</span
-        ><button class="notification" id="teacherNotifications" type="button" aria-label="Notifications">♢<b id="teacherNotificationCount" hidden></b></button
+        ><button class="notification" id="teacherNotifications" type="button" aria-label="Notifications"><i data-lucide="bell"></i><b id="teacherNotificationCount" hidden></b></button
         ><span class="avatar" id="userAvatar">PM</span
         ><span class="user-copy"
           ><strong id="userName">Dr. Priya Mehta</strong
@@ -44,17 +47,17 @@
         <p class="label">TEACHER PORTAL</p>
         <nav>
           <button class="nav-item active" data-tab="dashboard">
-            ↗ <span>Dashboard</span></button
+            <i data-lucide="layout-dashboard"></i> <span>Dashboard</span></button
           ><button class="nav-item" data-tab="mark">
-            ✓ <span>Mark Attendance</span></button
+            <i data-lucide="clipboard-check"></i> <span>Mark Attendance</span></button
           ><button class="nav-item" data-tab="reports">
-            ▥ <span>Reports</span></button
+            <i data-lucide="chart-no-axes-column"></i> <span>Reports</span></button
           ><button class="nav-item" data-tab="leaves">
-            ▤ <span>Leave Requests <b>2</b></span>
+            <i data-lucide="calendar-check"></i> <span>Leave Requests <b>2</b></span>
           </button>
         </nav>
         <div class="sidebar-bottom">
-          <a href="../login/login.html" id="signOut">↪ Sign out</a>
+          <a href="../login/login.html" id="signOut"><i data-lucide="log-out"></i> Sign out</a>
         </div>
       </aside>
       <main class="main">
@@ -73,20 +76,20 @@
         <section class="panel active" data-panel="dashboard">
           <div class="metrics">
             <article>
-              <i class="blue">♙</i><strong id="teacherStudentCount">0</strong
+              <i class="blue"><i data-lucide="users"></i></i><strong id="teacherStudentCount">0</strong
               ><small>Total Students</small><em>In your class</em>
             </article>
             <article>
-              <i class="purple">▣</i><strong id="teacherClassCount">0</strong
+              <i class="purple"><i data-lucide="book-open"></i></i><strong id="teacherClassCount">0</strong
               ><small>Classes Taken</small><em>This semester</em>
             </article>
             <article>
-              <i class="red">!</i><strong id="belowCount">4</strong
+              <i class="red"><i data-lucide="triangle-alert"></i></i><strong id="belowCount">4</strong
               ><small id="belowLabel">Below 80%</small
               ><em class="danger">Need attention</em>
             </article>
             <article>
-              <i class="yellow">▤</i><strong id="teacherPendingLeaves">0</strong
+              <i class="yellow"><i data-lucide="calendar-check"></i></i><strong id="teacherPendingLeaves">0</strong
               ><small>Pending Leaves</small><em>Awaiting review</em>
             </article>
           </div>
@@ -201,7 +204,7 @@
               id="saveAttendance"
               type="button"
             >
-              ✓ Save attendance
+              <i data-lucide="save"></i> Save attendance
             </button>
           </article>
         </section>
@@ -214,7 +217,7 @@
                 <p>Detailed attendance for CSC419 this semester.</p>
               </div>
               <button class="button outline" id="exportReport">
-                ⇩ Export CSV
+                <i data-lucide="download"></i> Export CSV
               </button>
             </div>
             <div class="table-wrap">

@@ -178,9 +178,10 @@ a {
   border-radius: 8px;
   color: var(--muted);
   display: flex;
-  font-size: 12px;
+  font-size: 14px;
   gap: 11px;
-  padding: 11px 12px;
+  min-height: 44px;
+  padding: 10px 12px;
   text-align: left;
 }
 .nav-item:hover,

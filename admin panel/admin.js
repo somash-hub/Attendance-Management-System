@@ -156,7 +156,9 @@ function renderStudents(query = "") {
   const statusFilter = $("#studentStatusFilter")?.value || "";
   const rows = students
     .filter((student) => {
-      const warned = student.attendance < settings.threshold;
+      const hasMarks = student.attendanceRecorded === true ||
+        (student.attendanceRecorded === undefined && Number.isFinite(Number(student.attendance)));
+      const warned = hasMarks && student.attendance < settings.threshold;
       const status = warned ? "Warned" : "Active";
       const batch = student.batch || "";
       const semesterValue = String(student.semester || "");
@@ -170,8 +172,12 @@ function renderStudents(query = "") {
     })
     .map((student) => {
       // The warned status is derived from the administrator's threshold.
-      const warned = student.attendance < settings.threshold;
-      return `<tr><td><strong>${h(student.name)}</strong><small>${h(student.email)}</small></td><td class="mono">${h(student.roll)}</td><td>${h(student.dept)}</td><td>${h(student.batch || "—")}</td><td>Semester ${h(student.semester || "—")}</td><td><strong class="${warned ? "danger-text" : ""}">${h(student.attendance)}%</strong></td><td>${statusBadge(warned ? "Warned" : "Active")}</td><td><div class="student-row-actions"><button type="button" data-edit-student="${h(student.id)}">Edit</button><button type="button" data-archive-student="${h(student.id)}">Archive</button></div></td></tr>`;
+      const hasMarks = student.attendanceRecorded === true ||
+        (student.attendanceRecorded === undefined && Number.isFinite(Number(student.attendance)));
+      const warned = hasMarks && student.attendance < settings.threshold;
+      const attendanceCopy = hasMarks ? `${h(student.attendance)}%` : "—";
+      const statusCopy = hasMarks ? (warned ? "Warned" : "Active") : "No marks";
+      return `<tr><td><strong>${h(student.name)}</strong><small>${h(student.email)}</small></td><td class="mono">${h(student.roll)}</td><td>${h(student.dept)}</td><td>${h(student.batch || "—")}</td><td>Semester ${h(student.semester || "—")}</td><td><strong class="${warned ? "danger-text" : ""}">${attendanceCopy}</strong></td><td>${statusBadge(statusCopy)}</td><td><div class="student-row-actions"><button type="button" data-edit-student="${h(student.id)}">Edit</button><button type="button" data-archive-student="${h(student.id)}">Archive</button></div></td></tr>`;
     })
     .join("");
   $("#studentRows").innerHTML = rows || `<tr><td colspan="8" class="empty-state">No students match the selected filters.</td></tr>`;
@@ -528,6 +534,7 @@ function loadAdminStudents() {
         batch: student.batch,
         semester: student.semester,
         attendance: entry.total ? Math.round((entry.attended / entry.total) * 100) : 0,
+        attendanceRecorded: entry.total > 0,
       };
     });
     setFilterOptions("#studentProgramFilter", students.map((student) => student.dept), "All programs");
@@ -601,16 +608,27 @@ $("#notificationForm").addEventListener("submit", async (event) => {
 // attendance table; no display metric is independent demo data.
 function renderAdminMetrics() {
   const total = students.length;
-  const present = students.reduce(function (sum, student) { return sum + Number(student.attendance || 0); }, 0);
-  const average = total ? Math.round(present / total) : 0;
+  const recordedStudents = students.filter(function (student) {
+    return student.attendanceRecorded === true ||
+      (student.attendanceRecorded === undefined && Number.isFinite(Number(student.attendance)));
+  });
+  const present = recordedStudents.reduce(function (sum, student) { return sum + Number(student.attendance || 0); }, 0);
+  const average = recordedStudents.length ? Math.round(present / recordedStudents.length) : null;
   $("#totalStudents").textContent = total;
   $("#facultyCount").textContent = faculty.length;
-  $("#activeSubjectCount").textContent = courses.filter(function (course) { return course.active !== false; }).length;
-  $("#averageAttendance").textContent = average + "%";
-  $("#attendanceScopeCopy").textContent = "Current marks";
-  $("#atRiskCount").textContent = students.filter(function (student) { return student.attendance < settings.threshold; }).length;
+  const activeSubjectCount = $("#activeSubjectCount");
+  if (activeSubjectCount) {
+    activeSubjectCount.textContent = courses.filter(function (course) { return course.active !== false; }).length;
+  }
+  $("#averageAttendance").textContent = average === null ? "—" : average + "%";
+  $("#attendanceScopeCopy").textContent = average === null ? "No attendance marks" : "Current marks";
+  $("#atRiskCount").textContent = recordedStudents.filter(function (student) { return student.attendance < settings.threshold; }).length;
+  $("#atRiskCopy").textContent = recordedStudents.length ? `Below ${settings.threshold}% threshold` : "Waiting for attendance marks";
   const programGroups = {};
   students.forEach(function (student) {
+    const recorded = student.attendanceRecorded === true ||
+      (student.attendanceRecorded === undefined && Number.isFinite(Number(student.attendance)));
+    if (!recorded) return;
     const entry = programGroups[student.dept] || { total: 0, present: 0 };
     entry.total += 1;
     entry.present += Number(student.attendance || 0);
