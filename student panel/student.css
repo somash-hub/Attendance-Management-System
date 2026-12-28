@@ -132,11 +132,11 @@ a {
   display: block;
 }
 .user-copy strong {
-  font-size: 11px;
+  font-size: 13px;
 }
 .user-copy small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 .menu-button {
   background: none;
@@ -160,7 +160,7 @@ a {
 .label,
 .eyebrow {
   color: var(--indigo);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -223,17 +223,17 @@ h2 {
   font-weight: 400;
 }
 h1 {
-  font-size: 30px;
+  font-size: 34px;
   line-height: 1.15;
   margin-top: 7px;
 }
 h2 {
-  font-size: 18px;
+  font-size: 20px;
 }
 .page-heading p:last-child,
 .card p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 5px;
 }
 .semester {
@@ -305,7 +305,7 @@ h2 {
 .metrics strong {
   display: block;
   font:
-    28px "DM Serif Display",
+    36px "DM Serif Display",
     Georgia,
     serif;
 }
@@ -313,7 +313,7 @@ h2 {
 .metrics em {
   color: var(--muted);
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   font-style: normal;
 }
 .metrics em {
