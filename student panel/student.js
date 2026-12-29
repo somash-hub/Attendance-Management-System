@@ -224,8 +224,14 @@ function weekdayName(value) {
 }
 
 // Recalculate subject percentages and all dashboard metrics from real marks.
-function renderDashboard(attendanceRows, subjects) {
+function renderDashboard(attendanceRows, subjects, leaveSubjects) {
   var totals = {};
+  var instructorNames = {};
+  (leaveSubjects || []).forEach(function (subject) {
+    if (subject.course_offering_id) {
+      instructorNames[subject.course_offering_id] = subject.teacher_name || "";
+    }
+  });
   attendanceRows.forEach(function (row) {
     var entry = totals[row.subject_code] || { total: 0, attended: 0 };
     entry.total += 1;
@@ -239,7 +245,14 @@ function renderDashboard(attendanceRows, subjects) {
   subjectAttendance = subjects.map(function (subject) {
     var entry = totals[subject.code] || { total: 0, attended: 0 };
     var percent = entry.total ? Math.round((entry.attended / entry.total) * 100) : 0;
-    return [subject.code, subject.name, percent, entry.attended, entry.total];
+    return [
+      subject.code,
+      subject.name,
+      percent,
+      entry.attended,
+      entry.total,
+      instructorNames[subject.course_offering_id] || "Instructor not assigned",
+    ];
   });
 
   var totalClasses = attendanceRows.length;
@@ -280,7 +293,7 @@ function renderDashboard(attendanceRows, subjects) {
   $("#breakdownRows").innerHTML = subjectAttendance
     .map(function (subject) {
       var atRisk = subject[2] < settings.threshold;
-      return `<tr><td class="mono">${h(subject[0])}</td><td>${h(subject[1])}</td><td>Assigned faculty</td><td>${h(subject[3])} / ${h(subject[4])}</td><td class="${atRisk ? "danger" : ""}">${h(subject[2])}%</td><td><span class="${atRisk ? "risk" : "safe"}">${atRisk ? "At risk" : "Safe"}</span></td></tr>`;
+      return `<tr><td class="mono">${h(subject[0])}</td><td>${h(subject[1])}</td><td>${h(subject[5])}</td><td>${h(subject[3])} / ${h(subject[4])}</td><td class="${atRisk ? "danger" : ""}">${h(subject[2])}%</td><td><span class="${atRisk ? "risk" : "safe"}">${atRisk ? "At risk" : "Safe"}</span></td></tr>`;
     })
     .join("");
 }
@@ -342,7 +355,7 @@ function loadStudentDashboard() {
         return grouped;
       }, {});
       renderSchedule();
-      renderDashboard(attendanceResult.data, subjectsResult.data);
+      renderDashboard(attendanceResult.data, subjectsResult.data, leaveSubjectsResult.data);
       renderWarning();
       renderRecords();
       return renderLeaves();
