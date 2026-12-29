@@ -83,6 +83,7 @@ let leaves = [
 // Attendance is kept in memory until the portal is connected to a backend.
 let attendance = Object.fromEntries(students.map((s) => [s[1], s[3]]));
 let markingStudents = students.map((s) => ({ id: s[1], name: s[0], roll: s[1] }));
+let attendanceStudents = markingStudents;
 let studentDirectory = {};
 let classSchedules = [];
 let currentSession = null;
@@ -110,7 +111,7 @@ function status(s) {
 
 // Render each student's selectable attendance state.
 function renderAttendance() {
-  $("#attendanceRows").innerHTML = markingStudents
+  $("#attendanceRows").innerHTML = attendanceStudents
     .map(
       (student) => {
         const editableSession = currentSession && ["open", "closed"].includes(currentSession.status);
@@ -296,7 +297,7 @@ function updateSessionUi() {
   }
   openButton.hidden = Boolean(currentSession);
   closeButton.hidden = !open;
-  saveButton.disabled = Boolean(window.AttendIQDb && !editable);
+  saveButton.disabled = Boolean(window.AttendIQDb && (!editable || !attendanceReady || !attendanceStudents.length));
   saveButton.innerHTML = existingAttendanceCount
     ? '<i data-lucide="save"></i> Update attendance'
     : '<i data-lucide="save"></i> Save attendance';
@@ -319,6 +320,11 @@ function loadSelectedAttendance() {
   const subjectCode = offering && offering.subject_code || (selectedSchedule && $("#markSchedule").selectedOptions[0] && $("#markSchedule").selectedOptions[0].dataset.subjectCode);
   if (!subjectCode) return Promise.resolve();
   $("#markSubject").value = courseOfferingId;
+  attendanceReady = false;
+  attendanceStudents = [];
+  attendance = {};
+  renderAttendance();
+  updateSessionUi();
 
   return AttendIQSupabase.getTeacherAttendanceSessions({ course_offering_id: courseOfferingId, date_ad: dateAd }).then(function (sessionResult) {
     if (!sessionResult.ok) return toast(sessionResult.error);
@@ -327,15 +333,31 @@ function loadSelectedAttendance() {
     const attendanceFilter = currentSession
       ? { attendance_session_id: currentSession.id }
       : { date_ad: dateAd, subject_code: subjectCode, course_offering_id: courseOfferingId };
-    return AttendIQSupabase.getTeacherAttendance(attendanceFilter).then(function (result) {
-      if (!result.ok) {
+    return Promise.all([
+      AttendIQSupabase.getTeacherStudents(courseOfferingId),
+      AttendIQSupabase.getTeacherAttendance(attendanceFilter),
+    ]).then(function (results) {
+      const studentsResult = results[0];
+      const attendanceResult = results[1];
+      if (!studentsResult.ok || !attendanceResult.ok) {
         attendanceReady = false;
-        return toast(result.error);
+        return toast(studentsResult.error || attendanceResult.error);
+      }
+      attendanceStudents = studentsResult.data.map((student) => ({
+        id: student.id,
+        name: student.name,
+        roll: student.roll,
+      }));
+      if (!attendanceStudents.length) {
+        attendance = {};
+        renderAttendance();
+        updateSessionUi();
+        return toast("No active students are enrolled in this class. Ask an administrator to check the enrollments.");
       }
       const existing = {};
-      result.data.forEach((record) => { existing[record.student_id] = displayStatus(record.status); });
-      existingAttendanceCount = result.data.length;
-      attendance = Object.fromEntries(markingStudents.map((student) => [student.id, existing[student.id] || "present"]));
+      attendanceResult.data.forEach((record) => { existing[record.student_id] = displayStatus(record.status); });
+      existingAttendanceCount = attendanceResult.data.length;
+      attendance = Object.fromEntries(attendanceStudents.map((student) => [student.id, existing[student.id] || "present"]));
       attendanceReady = true;
       $("#saved").textContent = existingAttendanceCount ? "Attendance saved" : "Not saved";
       updateSessionUi();
@@ -673,7 +695,7 @@ document.addEventListener("click", async (e) => {
   }
 });
   $("#markAll").addEventListener("click", () => {
-    markingStudents.forEach((student) => (attendance[student.id] = "present"));
+    attendanceStudents.forEach((student) => (attendance[student.id] = "present"));
     renderAttendance();
   });
   $("#markDate").addEventListener("change", function () {
@@ -702,7 +724,7 @@ document.addEventListener("click", async (e) => {
     if (!currentSession || !["open", "closed"].includes(currentSession.status)) {
       return toast("Open an attendance session before saving.");
     }
-    const records = markingStudents.map((student) => ({
+    const records = attendanceStudents.map((student) => ({
       student_id: student.id,
       status: databaseStatus(attendance[student.id]),
     }));

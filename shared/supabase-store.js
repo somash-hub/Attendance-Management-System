@@ -566,9 +566,27 @@
     });
   }
 
-  function getTeacherStudents() {
+  function getTeacherStudents(courseOfferingId) {
     return getTeacherCourseOfferings().then(function (offeringResult) {
       if (!offeringResult.ok) return offeringResult;
+      if (courseOfferingId) {
+        var selectedOffering = offeringResult.data.find(function (offering) {
+          return offering.id === courseOfferingId;
+        });
+        if (!selectedOffering) return failure("That course offering is not assigned to you.", "supabase");
+        var selectedSubject = Array.isArray(selectedOffering.subjects)
+          ? selectedOffering.subjects[0]
+          : selectedOffering.subjects;
+        if (!selectedSubject) return failure("The selected course offering is missing its subject.", "supabase");
+        return remote(function () {
+          return client().from("students")
+            .select("id, profile_id, roll, name, email, program, batch, semester, active")
+            .eq("active", true)
+            .eq("program", selectedSubject.program)
+            .eq("semester", selectedSubject.semester)
+            .order("roll", { ascending: true });
+        }, "Students for the selected class could not be loaded.");
+      }
       var offeringScopes = new Set(offeringResult.data.map(function (row) {
         var subject = Array.isArray(row.subjects) ? row.subjects[0] : row.subjects;
         return subject && subject.program + "|" + subject.semester;
