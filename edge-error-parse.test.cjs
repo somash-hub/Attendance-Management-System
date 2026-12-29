@@ -46,6 +46,26 @@ test("updatePassword rejects weak passwords before calling Supabase", async () =
   assert.equal(calls, 0);
 });
 
+test("leave document validation rejects unsupported media files", () => {
+  const error = globalThis.AttendIQSupabase.validateLeaveDocument({
+    name: "black grid.mp4",
+    size: 1024,
+    type: "video/mp4",
+  });
+
+  assert.equal(error, "Choose a PDF, JPG, or PNG file smaller than 5 MB.");
+});
+
+test("leave document validation accepts supported image files", () => {
+  const error = globalThis.AttendIQSupabase.validateLeaveDocument({
+    name: "supporting-image.png",
+    size: 1024,
+    type: "image/png",
+  });
+
+  assert.equal(error, "");
+});
+
 test("Edge Function validation messages reach the UI", async () => {
   let request;
   useClient({

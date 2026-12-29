@@ -1419,15 +1419,22 @@
     }, "The leave document could not be opened.");
   }
 
+  function validateLeaveDocument(file) {
+    var allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+    var allowedExtensions = [".pdf", ".jpg", ".jpeg", ".png"];
+    var extension = String(file && file.name || "").toLowerCase().split(".").pop();
+    if (!file || !file.name || file.size <= 0 || file.size > 5 * 1024 * 1024 ||
+        allowedTypes.indexOf(String(file.type || "").toLowerCase()) === -1 ||
+        allowedExtensions.indexOf("." + extension) === -1) {
+      return "Choose a PDF, JPG, or PNG file smaller than 5 MB.";
+    }
+    return "";
+  }
+
   function uploadLeaveDocument(file) {
     if (!client()) return Promise.resolve(unsupportedLocal("Leave documents"));
-    var allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
-    var extension = String(file && file.name || "").toLowerCase().split(".").pop();
-    if (!file || !file.name || file.size > 5 * 1024 * 1024 ||
-        allowedTypes.indexOf(String(file.type || "").toLowerCase()) === -1 ||
-        [".pdf", ".jpg", ".jpeg", ".png"].indexOf("." + extension) === -1) {
-      return Promise.resolve(failure("Choose a PDF, JPG, or PNG file smaller than 5 MB.", "supabase"));
-    }
+    var validationError = validateLeaveDocument(file);
+    if (validationError) return Promise.resolve(failure(validationError, "supabase"));
     var form = new FormData();
     form.append("file", file, file.name);
     return invokeFunction("upload-leave-document", form, "The leave document could not be uploaded.");
@@ -1500,6 +1507,7 @@
   api.sendMassNotification = sendMassNotification;
   api.markNotificationsRead = markNotificationsRead;
   api.getLeaveDocumentUrl = getLeaveDocumentUrl;
+  api.validateLeaveDocument = validateLeaveDocument;
   api.uploadLeaveDocument = uploadLeaveDocument;
   root.AttendIQSupabase = api;
 })(typeof window !== "undefined" ? window : globalThis);

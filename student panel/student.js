@@ -435,6 +435,15 @@ $("#export").addEventListener("click", () => {
   }
 });
 let selectedLeaveType = "Medical";
+const leaveDocumentInput = $("#leaveDocument");
+leaveDocumentInput.addEventListener("change", () => {
+  const file = leaveDocumentInput.files && leaveDocumentInput.files[0];
+  if (!file) return;
+  const error = AttendIQSupabase.validateLeaveDocument(file);
+  if (!error) return;
+  leaveDocumentInput.value = "";
+  toast(error);
+});
 $$(".choice").forEach((choice) =>
   choice.addEventListener("click", () => {
     $$(".choice").forEach((c) => c.classList.remove("selected"));
